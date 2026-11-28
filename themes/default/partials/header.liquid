@@ -1,0 +1,37 @@
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/{{ current_locale }}" class="brand-logo">
+            <span>✨</span>
+            <span>{{ site.name }}</span>
+            <span class="brand-badge">{{ site.mode }}</span>
+        </a>
+
+        {% menu name="main" as="nav_items" %}
+        <nav>
+            <ul class="nav-menu">
+                {% for item in nav_items %}
+                    <li>
+                        <a href="{{ item.url }}" class="nav-link {% if page.slug == item.slug %}active{% endif %}">
+                            {{ item.title }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </nav>
+
+        <div class="header-actions">
+            <!-- Language Switcher -->
+            <div class="language-switcher">
+                {% for lang in languages %}
+                    {% assign target_url = lang.url %}
+                    {% if page_translations[lang.code] %}
+                        {% assign target_url = page_translations[lang.code].url %}
+                    {% endif %}
+                    <a href="{{ target_url }}" class="lang-btn {% if lang.code == current_locale %}active{% endif %}">
+                        {{ lang.code }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</header>

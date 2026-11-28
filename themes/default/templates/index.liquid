@@ -1,0 +1,125 @@
+{% extends 'layouts/main' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        {% if page.fields.announcement_banner %}
+            <div class="hero-pill">
+                <span>🚀</span>
+                <span>{{ page.fields.announcement_banner }}</span>
+            </div>
+        {% endif %}
+
+        <h1 class="hero-title">{{ page.title }}</h1>
+        <p class="hero-subtitle">{{ page.summary }}</p>
+
+        <div class="hero-buttons">
+            <a href="entity://entry/2" class="btn btn-primary">
+                Hakkımızda & Keşfet &rarr;
+            </a>
+            <a href="/api/v1/{{ current_locale }}/resolve?slug={{ page.slug }}" class="btn btn-secondary" target="_blank">
+                Headless JSON Verisini Gör ⚡
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Content Container -->
+<div class="container">
+    <!-- AIO (AI Engine Direct Answer / SGE Highlight Box) -->
+    {% if page.ai_summary %}
+        <section class="ai-overview-box" data-ai-content="direct-answer" style="margin-top: 1.5rem;">
+            <div class="ai-overview-header">
+                <span>✨</span>
+                <span class="ai-badge">Yapay Zeka & AIO Doğrudan Yanıt Özeti</span>
+            </div>
+            <p class="ai-summary-text">{{ page.ai_summary }}</p>
+        </section>
+    {% endif %}
+
+    <!-- Content Blocks -->
+    {% for block in page.blocks %}
+        {% if block.type == 'features_grid' %}
+            <section class="section-features">
+                <div class="section-header">
+                    <h2 class="section-title">{{ block.title }}</h2>
+                    <p style="color: #64748b;">{{ block.subtitle }}</p>
+                </div>
+                <div class="features-grid">
+                    {% for item in block.features %}
+                        <div class="feature-card">
+                            <div class="feature-icon">{{ item.icon }}</div>
+                            <h3 class="feature-title">{{ item.title }}</h3>
+                            <p class="feature-desc">{{ item.description }}</p>
+                        </div>
+                    {% endfor %}
+                    {% for item in block.items %}
+                        <div class="feature-card">
+                            <div class="feature-icon">{{ item.icon }}</div>
+                            <h3 class="feature-title">{{ item.title }}</h3>
+                            <p class="feature-desc">{{ item.description }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if block.type == 'text_card' %}
+            <div class="content-box">
+                <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: #0f172a;">{{ block.title }}</h3>
+                <div style="font-size: 1.05rem; line-height: 1.8;">
+                    {{ block.content }}
+                </div>
+            </div>
+        {% endif %}
+    {% endfor %}
+
+    <!-- FAQ Section (AIO / Search SGE / Rich Snippets) -->
+    {% if page.faq_items.size > 0 %}
+        <section class="faq-section" style="margin-bottom: 3rem;">
+            <div class="section-header">
+                <h2 class="section-title">Sıkça Sorulan Sorular (SSS)</h2>
+                <p style="color: #64748b;">Arama motorları ve yapay zeka sistemleri için optimize edilmiş FAQPage Schema entegrasyonu</p>
+            </div>
+            <div class="faq-list">
+                {% for faq in page.faq_items %}
+                    <details class="faq-item">
+                        <summary>{{ faq.question }}</summary>
+                        <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem; line-height: 1.6;">
+                            {{ faq.answer }}
+                        </p>
+                    </details>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+
+    <!-- Dynamic Entries Query (AST Liquid Tag: {% entries %}) -->
+    <section class="section-features" style="padding-top: 1rem; margin-bottom: 3rem;">
+        <div class="section-header">
+            <h2 class="section-title">Son Eklenen Gönderiler</h2>
+            <p style="color: #64748b;">(Dinamik {% entries from="post" %} AST etiketi ile veritabanından çekilmiştir)</p>
+        </div>
+
+        {% entries from="post" limit="3" as="latest_posts" %}
+
+        <div class="features-grid">
+            {% for post in latest_posts %}
+                <div class="feature-card">
+                    <div style="font-size: 0.8rem; color: #2563eb; font-weight: 700; margin-bottom: 0.5rem;">
+                        {{ post.published_at }}
+                    </div>
+                    <h3 class="feature-title">
+                        <a href="{{ post.url }}">{{ post.title }}</a>
+                    </h3>
+                    <p class="feature-desc">{{ post.summary }}</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="{{ post.url }}" style="font-weight: 600; font-size: 0.9rem;">Devamını Oku &rarr;</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

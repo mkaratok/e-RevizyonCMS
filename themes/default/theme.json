@@ -1,0 +1,20 @@
+{
+    "name": "Default Modern Theme",
+    "slug": "default",
+    "version": "1.0.0",
+    "author": "CMS Architecture Team",
+    "description": "Ultra-clean, modern responsive corporate theme using sandboxed Liquid template engine.",
+    "templates": {
+        "index": "Homepage Template",
+        "page": "Standard Content Page Template",
+        "post": "Blog / News Article Template"
+    },
+    "blocks": [
+        "hero",
+        "features",
+        "content_grid",
+        "text",
+        "contact_info",
+        "cta"
+    ]
+}

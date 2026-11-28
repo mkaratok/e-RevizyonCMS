@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale }}" dir="{% if current_locale == 'ar' %}rtl{% else %}ltr{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Complete SEO, GEO, AIO & Schema.org JSON-LD Meta Suite -->
+    {{ seo_head_tags }}
+    
+    <!-- Theme CSS -->
+    <link rel="stylesheet" href="{{ 'css/style.css' | asset }}">
+</head>
+<body>
+    {% include 'partials/header' %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'partials/footer' %}
+
+    <!-- Theme JS -->
+    <script src="{{ 'js/main.js' | asset }}"></script>
+</body>
+</html>

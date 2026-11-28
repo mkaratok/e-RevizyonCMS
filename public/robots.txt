@@ -1,0 +1,21 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/v1/preview/
+
+# AI Crawlers & LLM Scrapers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Sitemap & LLMs Manifest
+Sitemap: http://localhost:8000/sitemap.xml
+# LLMs Manifest: http://localhost:8000/llms.txt

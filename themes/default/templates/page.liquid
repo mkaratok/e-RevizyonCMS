@@ -1,0 +1,110 @@
+{% extends 'layouts/main' %}
+
+{% block content %}
+<div class="page-container">
+    <div class="container">
+        <!-- Breadcrumbs -->
+        {% if page.breadcrumbs.size > 0 %}
+            <div class="breadcrumbs">
+                <a href="/{{ current_locale }}">Anasayfa</a>
+                {% for crumb in page.breadcrumbs %}
+                    <span>/</span>
+                    <a href="{{ crumb.url }}">{{ crumb.title }}</a>
+                {% endfor %}
+                <span>/</span>
+                <span>{{ page.title }}</span>
+            </div>
+        {% endif %}
+
+        {% if page.is_preview %}
+            <div class="preview-banner">
+                <span>⚠️ CANLI ÖNİZLEME MODU: Bu içerik henüz yayında değildir (Taslak durumundadır).</span>
+                <span style="font-size: 0.8rem; background: #fff; padding: 2px 8px; border-radius: 4px;">Preview Active</span>
+            </div>
+        {% endif %}
+
+        <div class="page-header">
+            <h1 class="page-title">{{ page.title }}</h1>
+            {% if page.summary %}
+                <p class="page-summary">{{ page.summary }}</p>
+            {% endif %}
+        </div>
+
+        <!-- AIO (AI Engine Direct Answer / SGE Highlight Box) -->
+        {% if page.ai_summary %}
+            <section class="ai-overview-box" data-ai-content="direct-answer">
+                <div class="ai-overview-header">
+                    <span>✨</span>
+                    <span class="ai-badge">Yapay Zeka & AIO Doğrudan Yanıt Özeti</span>
+                </div>
+                <p class="ai-summary-text">{{ page.ai_summary }}</p>
+            </section>
+        {% endif %}
+
+        <!-- Render Content Blocks -->
+        {% for block in page.blocks %}
+            {% if block.type == 'rich_text' %}
+                <div class="content-box">
+                    {% if block.heading %}
+                        <h2 style="font-size: 1.6rem; color: #0f172a; margin-bottom: 1rem;">{{ block.heading }}</h2>
+                    {% endif %}
+                    <div style="font-size: 1.05rem; line-height: 1.8; color: #334155;">
+                        {{ block.body }}
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if block.type == 'cards_grid' %}
+                <div class="features-grid" style="margin-bottom: 2.5rem;">
+                    {% for card in block.cards %}
+                        <div class="feature-card">
+                            <div class="feature-icon">{{ card.icon }}</div>
+                            <h3 class="feature-title">{{ card.title }}</h3>
+                            <p class="feature-desc">{{ card.description }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% if block.type == 'contact_box' %}
+                <div class="content-box" style="border-left: 4px solid #2563eb;">
+                    <h3 style="font-size: 1.4rem; color: #0f172a; margin-bottom: 0.75rem;">{{ block.title }}</h3>
+                    <p style="margin-bottom: 1rem; color: #64748b;">{{ block.description }}</p>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div>📍 <strong>Adres:</strong> {{ block.address }}</div>
+                        <div>📞 <strong>Telefon:</strong> {{ block.phone }}</div>
+                        <div>✉️ <strong>E-posta (Otomatik JavaScript Obfuscated):</strong> {{ block.email | obfuscate_email }}</div>
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if block.type == 'cta_box' %}
+                <div class="content-box" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff; text-align: center;">
+                    <h2 style="font-size: 1.8rem; margin-bottom: 0.75rem;">{{ block.title }}</h2>
+                    <p style="color: #94a3b8; max-width: 600px; margin: 0 auto 1.5rem;">{{ block.subtitle }}</p>
+                    <a href="{{ block.button_link }}" class="btn btn-primary" style="background: #2563eb;">{{ block.button_text }}</a>
+                </div>
+            {% endif %}
+        {% endfor %}
+
+        <!-- FAQ Items (Schema FAQPage Support) -->
+        {% if page.faq_items.size > 0 %}
+            <section class="faq-section">
+                <h3 style="font-size: 1.5rem; font-weight: 700; color: #0f172a; margin-bottom: 1.25rem;">
+                    Sıkça Sorulan Sorular (SSS)
+                </h3>
+                <div class="faq-list">
+                    {% for faq in page.faq_items %}
+                        <details class="faq-item">
+                            <summary>{{ faq.question }}</summary>
+                            <p style="margin-top: 0.75rem; color: #475569; font-size: 0.95rem; line-height: 1.6;">
+                                {{ faq.answer }}
+                            </p>
+                        </details>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

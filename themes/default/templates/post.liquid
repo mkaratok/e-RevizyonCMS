@@ -1,0 +1,55 @@
+{% extends 'layouts/main' %}
+
+{% block content %}
+<article class="page-container" itemscope itemtype="https://schema.org/BlogPosting">
+    <div class="container" style="max-width: 860px;">
+        <div class="breadcrumbs">
+            <a href="/{{ current_locale }}">Anasayfa</a>
+            <span>/</span>
+            <span>Blog</span>
+            <span>/</span>
+            <span itemprop="headline">{{ page.title }}</span>
+        </div>
+
+        <header style="margin-bottom: 2rem;">
+            <div style="font-size: 0.9rem; color: #2563eb; font-weight: 700; margin-bottom: 0.5rem;">
+                📅 <time itemprop="datePublished">{{ page.published_at }}</time>
+            </div>
+            <h1 class="page-title" style="font-size: 2.75rem; line-height: 1.25;" itemprop="headline">{{ page.title }}</h1>
+            {% if page.summary %}
+                <p style="font-size: 1.25rem; color: #64748b; margin-top: 1rem; line-height: 1.6;" itemprop="description">
+                    {{ page.summary }}
+                </p>
+            {% endif %}
+        </header>
+
+        <!-- AIO (AI Summary Direct Answer / LLM Abstract) -->
+        {% if page.ai_summary %}
+            <section class="ai-overview-box" data-ai-content="article-abstract">
+                <div class="ai-overview-header">
+                    <span>✨</span>
+                    <span class="ai-badge">Yapay Zeka & AIO Makale Özeti</span>
+                </div>
+                <p class="ai-summary-text">{{ page.ai_summary }}</p>
+            </section>
+        {% endif %}
+
+        <div class="content-box" itemprop="articleBody">
+            {% for block in page.blocks %}
+                {% if block.type == 'rich_text' %}
+                    <div style="font-size: 1.1rem; line-height: 1.85; color: #334155;">
+                        {{ block.body }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <div style="margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
+                <a href="/{{ current_locale }}" style="font-weight: 600;">&larr; Anasayfaya Dön</a>
+                <a href="/api/v1/{{ current_locale }}/resolve?slug={{ page.slug }}" target="_blank" style="font-size: 0.85rem; color: #64748b;">
+                    API Payload (JSON)
+                </a>
+            </div>
+        </div>
+    </div>
+</article>
+{% endblock %}

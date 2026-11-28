@@ -1,0 +1,12 @@
+{
+    "name": "Newsletter",
+    "slug": "newsletter",
+    "version": "1.0.0",
+    "description": "Dynamic CMS Newsletter Module for subscriber management, API subscriptions, and liquid form tags.",
+    "author": "CMS Modular Engineering",
+    "cms_version": "^1.0.0",
+    "dependencies": [],
+    "providers": [
+        "Modules\\Newsletter\\Providers\\NewsletterServiceProvider"
+    ]
+}
